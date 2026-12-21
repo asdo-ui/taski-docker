@@ -143,6 +143,7 @@ jobs:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USER }}
           key: ${{ secrets.SSH_KEY }}
+          timeout: 2m
           script: |
             cd taski
             sudo docker compose -f docker-compose.production.yml pull
