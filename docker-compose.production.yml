@@ -4,6 +4,7 @@ volumes:
 
 services:
   db:
+    restart: unless-stopped
     image: postgres:13.10
     env_file: .env
     volumes:
@@ -15,6 +16,7 @@ services:
       retries: 10
       start_period: 10s
   backend:
+    restart: unless-stopped
     image: danil4849/taski_backend:latest
     env_file: .env
     volumes:
@@ -23,12 +25,14 @@ services:
       db:
         condition: service_healthy
   frontend:
+    restart: unless-stopped
     image: danil4849/taski_frontend:latest
     env_file: .env
     command: cp -r /app/build/. /frontend_static/
     volumes:
       - static_volume:/frontend_static
   gateway:
+    restart: unless-stopped
     image: danil4849/taski_gateway:latest
     env_file: .env
     volumes:
